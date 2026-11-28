@@ -99,7 +99,7 @@ Same benchmark topology (NSFNET), baseline (KSP-FF), and metric (blocking probab
 ## Project Structure
 
 ```
-optical-rwa-gnn/
+GNN-Optical-Routing/
 ├── README.md
 ├── requirements.txt
 ├── pretrain_imitation.py       # Behavior cloning warm-start from KSP-FF
@@ -126,7 +126,8 @@ optical-rwa-gnn/
 ## Setup (macOS / Apple Silicon)
 
 ```bash
-cd optical-rwa-gnn
+git clone https://github.com/Shivanshu-Kr-Singh/GNN-Optical-Routing.git
+cd GNN-Optical-Routing
 
 # Create and activate virtual environment
 python3 -m venv venv

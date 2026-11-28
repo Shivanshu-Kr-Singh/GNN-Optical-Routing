@@ -298,6 +298,6 @@ The goal is to minimize **blocking probability**, the fraction of rejected reque
 At high load the network is simply full, so no policy can do much better than first-fit.
 The GNN matches the heuristic and transfers to an unseen topology without retraining.
 Source code and training notes are in the
-[GitHub repository](https://github.com/Shivanshu-Kr-Singh/optical-rwa-gnn).
+[GitHub repository](https://github.com/Shivanshu-Kr-Singh/GNN-Optical-Routing).
 """
     )
