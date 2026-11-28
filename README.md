@@ -2,6 +2,19 @@
 
 A graph neural network + reinforcement learning agent that learns to route lightpath demands and assign wavelengths in WDM optical networks. Benchmarked against the standard KSP-FF heuristic on NSFNET, with zero-shot generalization to the unseen COST239 topology.
 
+<!-- TODO: replace with a real screenshot or GIF (e.g. results/blocking_prob_vs_load.png or a recorded demo) -->
+![Demo screenshot / GIF](docs/demo.gif)
+
+**Live demo:** [add link here](https://example.com) <!-- TODO: replace with the real URL -->
+
+## Features
+
+- GraphSAGE encoder with edge-conditioned message passing over the optical network state
+- Actor-critic policy that scores K=3 candidate paths, with First-Fit wavelength assignment
+- Imitation warm-start from KSP-FF, then PPO fine-tuning with reward shaping and a load curriculum
+- Gymnasium RWA environment with Poisson arrivals and exponential holding times
+- Zero-shot transfer from NSFNET to the unseen COST239 topology
+
 ## Problem
 
 **Dynamic RWA (Routing and Wavelength Assignment):** Given an optical network where nodes represent ROADMs/switches and edges represent fiber links (each carrying W wavelengths), connection requests arrive dynamically following a Poisson process. For each request, the agent must decide:
@@ -92,6 +105,8 @@ optical-rwa-gnn/
 ├── pretrain_imitation.py       # Behavior cloning warm-start from KSP-FF
 ├── train.py                    # PPO fine-tuning with reward shaping + curriculum
 ├── evaluate.py                 # Full evaluation pipeline + plotting
+├── app.py                      # Interactive Streamlit demo
+├── demo/                       # Demo simulation + plotting helpers
 ├── env/
 │   ├── topology.py             # NSFNET, COST239, Ring topologies
 │   ├── traffic_generator.py    # Poisson arrivals + exponential holding times
@@ -159,7 +174,15 @@ python3 train.py \
 python3 evaluate.py --checkpoint checkpoints/policy_final.pt --results-dir results
 ```
 
-### 4. Quick component tests
+### 4. Launch the interactive demo
+
+```bash
+streamlit run app.py
+```
+
+Opens a browser app that runs KSP-FF and the trained GNN on identical traffic and lets you replay the network request by request (NSFNET or the unseen COST239).
+
+### 5. Quick component tests
 
 ```bash
 python3 -m env.topology

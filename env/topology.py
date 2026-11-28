@@ -9,6 +9,7 @@ Provides standard benchmark topologies used in RWA literature:
 
 import networkx as nx
 import numpy as np
+from itertools import islice
 from typing import Optional
 
 
@@ -76,10 +77,16 @@ class TopologyBase:
             List of paths, each path is a list of node IDs
         """
         try:
-            paths = list(
-                nx.shortest_simple_paths(self.graph, source, target, weight="weight")
+            # shortest_simple_paths is a lazy generator; take only the first k
+            # instead of enumerating every simple path (very slow on dense graphs).
+            return list(
+                islice(
+                    nx.shortest_simple_paths(
+                        self.graph, source, target, weight="weight"
+                    ),
+                    k,
+                )
             )
-            return paths[:k]
         except nx.NetworkXNoPath:
             return []
 
