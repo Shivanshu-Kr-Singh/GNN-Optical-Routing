@@ -2,10 +2,18 @@
 
 A graph neural network + reinforcement learning agent that learns to route lightpath demands and assign wavelengths in WDM optical networks. Benchmarked against the standard KSP-FF heuristic on NSFNET, with zero-shot generalization to the unseen COST239 topology.
 
-<!-- TODO: replace with a real screenshot or GIF (e.g. results/blocking_prob_vs_load.png or a recorded demo) -->
-![Demo screenshot / GIF](docs/demo.gif)
+![Demo: replaying KSP-FF vs. the GNN request by request](docs/demo.gif)
 
-**Live demo:** [add link here](https://example.com) <!-- TODO: replace with the real URL -->
+**Live demo:** [optical-rwa-gnn.streamlit.app](https://optical-rwa-gnn-89eqbvgxn5zfnmrfozmubh.streamlit.app/)
+
+<details>
+<summary>More screenshots</summary>
+
+![Live simulation tab](docs/demo_live.png)
+
+![Benchmark results tab](docs/demo_benchmark.png)
+
+</details>
 
 ## Features
 
